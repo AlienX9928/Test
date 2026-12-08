@@ -9,7 +9,9 @@ Materiais prontos para impressão da formatura do 5º ano, em preto, branco e ci
 | **Homenagem-Monitora-Rita.pdf** | Arquivo completo: 1 cartaz A3 paisagem + 4 folhas A4 com os 21 cartões (5 páginas). |
 | **Cartaz-A3-paisagem.pdf** | Só o cartaz (página 1), para levar direto à gráfica. |
 | **Cartoes-A4-recortar.pdf** | Só os cartões (4 páginas A4), 6 cartões por folha. |
-| `previa/` | Imagens de conferência de cada página. |
+| **Cartaz-Grande-4-folhas-A4.pdf** | Cartaz GRANDE em 4 folhas A4 paisagem (montado: 55,4 × 38 cm). |
+| **Guia-de-montagem.pdf** | A4 com o esquema das 4 folhas e o passo a passo da montagem. |
+| `previa/` | Imagens de conferência de cada página (inclui `cartaz-montado.png`). |
 | `gerar.py`, `lib/`, `verificar.py` | Código que gera e valida o PDF (caso queira ajustar algo). |
 
 ## O que tem dentro
@@ -34,6 +36,20 @@ bandeirinhas, confete e sol de raios em cinza. Tudo em preto, branco e cinzas.
   estrelas, faixa clara de assinatura e onibuszinho.
 - O corpo do texto é calculado cartão por cartão: fica sempre entre ~11 e 13 pt
   (nada de letra miúda) e nunca é cortado, sobreposto ou empurrado para a borda.
+
+## Cartaz grande em 4 folhas (55,4 × 38 cm)
+
+Para quem quer o cartaz bem maior que o A3, imprimindo só em A4:
+
+- **4 páginas A4 paisagem**, impressas em **100%** (nunca "ajustar à página").
+- Cada folha mostra um quarto do cartaz **mais 8 mm de sangria** nas bordas internas,
+  então nada se perde na emenda.
+- **Folhas 2, 3 e 4**: corte o excedente na **linha tracejada escura** (os 8 mm).
+- **Folhas 1, 2 e 3**: há uma **guia tracejada clara** exatamente onde a folha vizinha
+  deve encostar. Cole a folha 2 sobre a guia da 1 e a folha 4 sobre a guia da 3.
+- As legendas "FOLHA 1 DE 4" ficam na margem branca e desaparecem no corte.
+- Resultado: **554 × 380 mm**, com as emendas caindo em fundo liso (nenhuma letra
+  ou parte do ônibus é cortada).
 
 ## Como imprimir
 

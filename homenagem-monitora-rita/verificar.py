@@ -107,6 +107,28 @@ for pg in doc:
 print("menor fonte (pt): %.2f -> %.2f mm de altura" % (mi, mi*25.4/72))
 
 # --- conteudo dentro dos cartoes (nada sobreposto ao cabecalho/rodape)
+# ---------------------------------------------------- cartaz em 4 folhas
+try:
+    g = pymupdf.open(os.path.join(os.path.dirname(PDF),
+                                  "Cartaz-Grande-4-folhas-A4.pdf"))
+    print()
+    print("Cartaz em 4 folhas:", g.page_count, "paginas")
+    if g.page_count != 4:
+        erros.append("cartaz grande deveria ter 4 paginas")
+    for i, pg in enumerate(g):
+        w, h = pg.rect.width / 72 * 25.4, pg.rect.height / 72 * 25.4
+        if abs(w - 297) > 0.5 or abs(h - 210) > 0.5:
+            erros.append("folha %d do cartaz grande nao e A4 paisagem" % (i + 1))
+    tg = " ".join(pg.get_text("text") for pg in g)
+    tgc = re.sub(r"\s+", "", unicodedata.normalize("NFC", tg))
+    for s_ in list(CARTAZ["titulo_linhas"]) + [CARTAZ["painel_grande"],
+                                               CARTAZ["painel_pequeno"],
+                                               "MonitoraRita", "Linha7.2"]:
+        if re.sub(r"\s+", "", unicodedata.normalize("NFC", s_)) not in tgc:
+            erros.append("cartaz grande sem o texto: %s" % s_)
+except Exception as e:                                     # noqa: BLE001
+    erros.append("erro ao verificar o cartaz grande: %r" % e)
+
 print()
 if erros:
     print("PROBLEMAS:")
