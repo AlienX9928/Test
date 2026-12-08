@@ -3,7 +3,7 @@
 import sys, os, re, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pymupdf
-from lib.conteudo import ALUNOS, RESERVA
+from lib.conteudo import ALUNOS, RESERVA, CARTAZ
 
 PDF = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                    "Homenagem-Monitora-Rita.pdf")
@@ -11,8 +11,14 @@ doc = pymupdf.open(PDF)
 erros = []
 
 def norm(t):
+    """Normaliza espacos (para comparar frases comuns)."""
     t = unicodedata.normalize("NFC", t)
     return re.sub(r"\s+", " ", t).strip()
+
+
+def compacto(t):
+    """Sem nenhum espaco: util para textos com letter-spacing (tracking)."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFC", t))
 
 print("Paginas:", doc.page_count)
 r0 = doc[0].rect
@@ -52,10 +58,29 @@ res_faltando = [m for m in RESERVA if norm(m) not in texto_norm]
 if res_faltando:
     erros.append("mensagens de reserva ausentes: %r" % res_faltando)
 
-# --- assinaturas
-for s_ in ["Monitora Rita", "Linha 7.2", "Com carinho,"]:
+# --- assinaturas e textos do cartaz
+for s_ in ["Monitora Rita", "Linha 7.2", "Com carinho,",
+           CARTAZ["painel_grande"]]:
     if norm(s_) not in texto_norm:
-        erros.append("assinatura ausente: %s" % s_)
+        erros.append("texto ausente: %s" % s_)
+# textos com letter-spacing: comparar sem espacos
+texto_compacto = compacto(texto_total)
+for s_ in list(CARTAZ["titulo_linhas"]) + [CARTAZ["painel_pequeno"],
+                                            CARTAZ["chamada"]]:
+    if compacto(s_) not in texto_compacto:
+        erros.append("texto ausente: %s" % s_)
+
+# --- hierarquia: titulo do cartaz precisa ser grande (leitura de longe)
+maior_cartaz = 0
+for bloco in doc[0].get_text("dict")["blocks"]:
+    for linha in bloco.get("lines", []):
+        for sp in linha["spans"]:
+            if sp["text"].strip() in CARTAZ["titulo_linhas"]:
+                maior_cartaz = max(maior_cartaz, sp["size"])
+print("maior titulo no cartaz: %.1f pt (%.1f mm de altura de maiuscula)"
+      % (maior_cartaz, maior_cartaz * 0.72 * 25.4 / 72))
+if maior_cartaz < 80:
+    erros.append("titulo do cartaz pequeno demais: %.1f pt" % maior_cartaz)
 
 # --- textos fora da area de seguranca (10 mm) e fora dos cartoes
 MM = 72/25.4

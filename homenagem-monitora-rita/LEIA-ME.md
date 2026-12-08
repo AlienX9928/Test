@@ -15,17 +15,25 @@ Materiais prontos para impressão da formatura do 5º ano, em preto, branco e ci
 ## O que tem dentro
 
 **Página 1 — Cartaz A3 paisagem (420 × 297 mm)**
-Ilustração vetorial de um ônibus escolar com capelo de formatura, balões, varal de
-bandeirinhas e confete. Título em três linhas — *PARABÉNS, TURMA DO 5º ANO!* — sendo
-a última em tarja preta para leitura de longe. Mensagem sobre conclusão da etapa,
-aprendizados, amizades e novas aventuras. Assinatura: *Com carinho, Monitora Rita —
-Linha 7.2*. Tudo em tons neutros (nenhuma cor).
+Feito para ser lido do fundo do ônibus: o título ocupa metade da altura da folha,
+em três linhas do mesmo tamanho (**PARABÉNS, / TURMA DO / 5º ANO!**), com a última
+linha em tarja preta e letra branca — as letras têm cerca de 20 mm de altura (≈ 86 pt),
+legíveis a mais de 10 metros. Logo abaixo, um painel preto reforça a mensagem:
+*O 5º ANO TERMINA AQUI / A AVENTURA CONTINUA!*
+
+Quem chega perto encontra a mensagem de apoio (aprendizados, amizades e novas
+aventuras), três selos ilustrados e a assinatura *Com carinho, Monitora Rita — Linha 7.2*.
+A ilustração é um ônibus escolar vetorial com capelo de formatura, balões, varal de
+bandeirinhas, confete e sol de raios em cinza. Tudo em preto, branco e cinzas.
 
 **Páginas 2 a 5 — Cartões A4 (210 × 297 mm), 6 por folha**
-- 16 cartões com nome + mensagem individual (um texto diferente para cada aluno).
+- 16 cartões com o nome do aluno precedido de "PARA", mensagem individual
+  (um texto diferente para cada) e a assinatura *Monitora Rita · Linha 7.2*.
 - 5 cartões de reserva, sem nome, marcados com a etiqueta **PARA VOCÊ**.
-- Todos com a mesma identidade do cartaz: tarja preta no topo, estrelas, faixa clara
-  e a assinatura *Monitora Rita · Linha 7.2* no rodapé.
+- Todos com a mesma identidade do cartaz: tarja preta no topo com pontilhado,
+  estrelas, faixa clara de assinatura e onibuszinho.
+- O corpo do texto é calculado cartão por cartão: fica sempre entre ~11 e 13 pt
+  (nada de letra miúda) e nunca é cortado, sobreposto ou empurrado para a borda.
 
 ## Como imprimir
 

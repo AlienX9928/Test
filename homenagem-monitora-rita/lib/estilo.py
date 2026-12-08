@@ -718,10 +718,10 @@ def onibus(c, x, y, w, h=None, cor=PRETO, cor_vidro=CINZA_2,
 
     # ==================================================== baloes na traseira
     if com_baloes:
-        ancora = (x + w * 0.012, y + h * 0.86)
-        balao(c, x - w * 0.040, y + h * 1.010, h * 0.096, cinza(0.86), ancora)
-        balao(c, x - w * 0.105, y + h * 1.230, h * 0.072, cinza(0.60), ancora)
-        balao(c, x - w * 0.012, y + h * 1.300, h * 0.055, cinza(0.42), ancora)
+        ancora = (x + w * 0.014, y + h * 0.88)
+        balao(c, x - w * 0.028, y + h * 1.010, h * 0.082, cinza(0.86), ancora)
+        balao(c, x - w * 0.072, y + h * 1.225, h * 0.058, cinza(0.60), ancora)
+        balao(c, x - w * 0.012, y + h * 1.320, h * 0.044, cinza(0.42), ancora)
 
     c.restoreState()
     return h * 1.36 + rr * 0.95

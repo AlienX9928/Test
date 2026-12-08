@@ -174,7 +174,7 @@ def desenhar_cartao(c, x, y, nome, mensagem, tipo="aluno", semente=0):
     if tipo == "aluno":
         # ---------------- nome + mensagem formam um bloco, centralizado
         melhor = None
-        for escala in [1.18 - i * 0.02 for i in range(34)]:
+        for escala in [1.20 - i * 0.016 for i in range(44)]:
             tn = 16.8 * min(escala, 1.06)
             tm = 10.8 * escala
             ln = quebra_linhas(nome, F("baloo", "Bold"), tn, inner_w)
@@ -183,7 +183,7 @@ def desenhar_cartao(c, x, y, nome, mensagem, tipo="aluno", semente=0):
                 continue
             alt_nome = len(ln) * tn * 1.16
             alt_msg = len(lm) * tm * 1.46
-            total = alt_nome + 6.6 * mm + 4.4 * mm + alt_msg
+            total = alt_nome + 6.6 * mm + 4.4 * mm + 4.6 * mm + alt_msg
             if total <= altura_disp:
                 melhor = (escala, tn, tm, ln, lm, alt_nome, alt_msg, total)
                 break
@@ -194,7 +194,7 @@ def desenhar_cartao(c, x, y, nome, mensagem, tipo="aluno", semente=0):
             lm = quebra_linhas(mensagem, F("nunito", "Regular"), tm, inner_w)[:8]
             alt_nome = len(ln) * tn * 1.16
             alt_msg = len(lm) * tm * 1.46
-            total = alt_nome + 6.6 * mm + 4.4 * mm + alt_msg
+            total = alt_nome + 6.6 * mm + 4.4 * mm + 4.6 * mm + alt_msg
             melhor = (escala, tn, tm, ln, lm, alt_nome, alt_msg, total)
         escala, tn, tm, ln, lm, alt_nome, alt_msg, total = melhor
 
@@ -203,6 +203,14 @@ def desenhar_cartao(c, x, y, nome, mensagem, tipo="aluno", semente=0):
 
         _ornamento(c, x + CARD_W / 2, min(y_cursor + 5.0 * mm, topo - 1.0 * mm),
                    inner_w, semente)
+
+        # kicker "PARA"
+        f_kick = F("nunito", "Bold")
+        tam_kick = max(6.4, min(8.4, tn * 0.52))
+        caps_espacado(c, "PARA", x + (CARD_W - 30 * mm) / 2,
+                      y_cursor - tam_kick, f_kick, tam_kick, 2.6, CINZA_4,
+                      alinhamento="centro", largura_caixa=30 * mm)
+        y_cursor -= 4.6 * mm
 
         c.setFillColor(PRETO)
         c.setFont(F("baloo", "Bold"), tn)

@@ -6,20 +6,32 @@ Todo o texto da homenagem. Nomes exatamente como enviados pela monitora
 
 # --------------------------------------------------------------- o cartaz
 CARTAZ = {
+    # faixa preta do topo
     "faixa_topo": "FORMATURA DO 5\u00ba ANO  \u2022  \u00d4NIBUS ESCOLAR  \u2022  LINHA 7.2",
     "chamada": "UMA HOMENAGEM DA SUA MONITORA",
-    "titulo": ["PARAB\u00c9NS,", "TURMA DO", "5\u00ba ANO!"],
+
+    # titulo em 3 linhas, todas no maior tamanho possivel (leitura de longe):
+    # as duas primeiras em preto e a ultima em tarja preta com letra branca
+    "titulo_linhas": ["PARAB\u00c9NS,", "TURMA DO", "5\u00ba ANO!"],
+
+    # painel preto da mensagem (o que se le de longe)
+    "painel_pequeno": "O 5\u00ba ANO TERMINA AQUI",
+    "painel_grande": "A AVENTURA CONTINUA!",
+
+    # mensagem de apoio (leitura de perto)
     "mensagem": (
-        "Chegou o dia de olhar para tr\u00e1s e ver tudo o que voc\u00eas constru\u00edram: "
-        "as li\u00e7\u00f5es que viraram descobertas, as amizades que viraram parceria e o "
-        "esfor\u00e7o de cada dia que virou orgulho. O 5\u00ba ano termina aqui, mas a "
-        "aventura est\u00e1 s\u00f3 come\u00e7ando: novas salas, novos professores, novas "
-        "perguntas e muitos motivos para sorrir. Levem na mochila a curiosidade de "
-        "sempre e a certeza de que voc\u00eas s\u00e3o capazes de coisas grandes. "
+        "Voc\u00eas aprenderam muito, fizeram amigos e descobriram do que s\u00e3o "
+        "capazes. Levem na mochila a curiosidade e a coragem: daqui para a frente v\u00eam "
+        "novas salas, novos professores e muitas hist\u00f3rias boas para viver. "
         "Foi uma honra acompanhar essa viagem de pertinho."
     ),
+
+    # assinatura
     "assinatura_1": "Com carinho,",
-    "assinatura_2": "Monitora Rita \u2014 Linha 7.2",
+    "assinatura_2": "Monitora Rita",
+    "assinatura_3": "Linha 7.2",
+
+    # enfeites com texto
     "balao": "Rumo ao 6\u00ba ano!",
     "faixa_rodape": "BOA VIAGEM, TURMA!  \u2022  O MELHOR DA VIAGEM \u00c9 QUE ELA CONTINUA",
 }
